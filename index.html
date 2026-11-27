@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Jojooo ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(ellipse at center,
+        #35152f 0%, #190d27 48%, #090817 100%);
+    font-family: 'Poppins', sans-serif;
+    color: white;
+}
+
+.scene {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    position: relative;
+    padding: 20px;
+    isolation: isolate;
+}
+
+/* Background glow */
+
+.glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: #ff3e9d;
+    filter: blur(150px);
+    opacity: .25;
+    z-index: -1;
+    animation: glow 4s infinite alternate;
+}
+
+@keyframes glow {
+    from { transform: scale(.8); opacity: .15; }
+    to { transform: scale(1.4); opacity: .35; }
+}
+
+/* Floating hearts */
+
+.heart {
+    position: fixed;
+    bottom: -50px;
+    color: #ff70b7;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+    z-index: 0;
+    text-shadow: 0 0 15px #ff4da6;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(.5);
+        opacity: 0;
+    }
+    15% { opacity: 1; }
+    100% {
+        transform: translateY(-115vh) rotate(360deg) scale(1.4);
+        opacity: 0;
+    }
+}
+
+/* Main heart */
+
+.big-heart {
+    font-size: clamp(65px, 13vw, 110px);
+    animation: heartbeat 1.2s infinite;
+    filter: drop-shadow(0 0 20px #ff399d);
+    opacity: 0;
+    animation-delay: .3s;
+    animation-fill-mode: forwards;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.2); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.13); }
+}
+
+/* Birthday title */
+
+h1 {
+    font-size: clamp(28px, 6vw, 55px);
+    font-weight: 700;
+    margin: 15px 0;
+    background: linear-gradient(90deg,
+        #fff, #ff82c4, #ffe0f2, #ff5bb0);
+    background-size: 250%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 15px #ff3d9d);
+    opacity: 0;
+    animation: titleReveal 2s 1.5s forwards,
+               shimmer 4s 3s infinite;
+}
+
+@keyframes titleReveal {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+    to { background-position: 250% center; }
+}
+
+.subtitle {
+    font-size: 14px;
+    letter-spacing: 4px;
+    color: #ffb8db;
+    opacity: 0;
+    animation: fadeIn 2s 2.5s forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* Cake */
+
+.cake-area {
+    margin-top: 40px;
+    position: relative;
+    opacity: 0;
+    animation: cakeIn 1.5s 3s forwards;
+}
+
+@keyframes cakeIn {
+    from { opacity: 0; transform: translateY(60px) scale(.7); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.cake {
+    position: relative;
+    width: 155px;
+    height: 100px;
+    background: linear-gradient(135deg, #ff8cba, #e84393);
+    border-radius: 12px 12px 20px 20px;
+    box-shadow: 0 12px 35px #ff2b8b55;
+}
+
+.cake::before {
+    content: "";
+    position: absolute;
+    top: -17px;
+    left: -5px;
+    width: 165px;
+    height: 30px;
+    background: #ffe1ed;
+    border-radius: 50%;
+    box-shadow: 0 5px 0 #ffacd0;
+}
+
+.cake::after {
+    content: "♥ ♥ ♥";
+    position: absolute;
+    top: 38px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #fff0f7;
+    font-size: 19px;
+    letter-spacing: 9px;
+}
+
+.plate {
+    width: 200px;
+    height: 13px;
+    border-radius: 50%;
+    background: linear-gradient(#fff, #e4b6d1);
+    margin: 0 auto;
+    box-shadow: 0 5px 20px #ff62ad55;
+}
+
+.candle {
+    position: absolute;
+    top: -65px;
+    left: 73px;
+    width: 9px;
+    height: 48px;
+    background: repeating-linear-gradient(
+        45deg, white 0 5px, #ff73b7 5px 10px);
+    border-radius: 4px;
+    z-index: 2;
+}
+
+.flame {
+    position: absolute;
+    top: -23px;
+    left: -3px;
+    width: 15px;
+    height: 22px;
+    background: #ffdb65;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    box-shadow: 0 0 15px #ffbd42, 0 0 35px #ff7a32;
+    animation: flame 0.5s infinite alternate;
+}
+
+@keyframes flame {
+    from { transform: rotate(-45deg) scale(1); }
+    to { transform: rotate(-40deg) scale(1.2); }
+}
+
+/* Signature */
+
+.signature {
+    position: fixed;
+    bottom: 23px;
+    left: 18px;
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(17px, 3vw, 24px);
+    color: #ffb9df;
+    text-shadow: 0 0 8px #ff54ad, 0 0 20px #ff54ad;
+    animation: signatureGlow 1.7s infinite alternate;
+    z-index: 5;
+}
+
+@keyframes signatureGlow {
+    from { opacity: .35; text-shadow: 0 0 5px #ff54ad; }
+    to { opacity: 1; text-shadow: 0 0 15px #ff54ad, 0 0 30px #ff54ad; }
+}
+
+/* Sparkles */
+
+.sparkle {
+    position: fixed;
+    color: #ffe0f1;
+    pointer-events: none;
+    animation: sparkle 2s infinite alternate;
+}
+
+@keyframes sparkle {
+    from { opacity: .2; transform: scale(.5) rotate(0); }
+    to { opacity: 1; transform: scale(1.5) rotate(90deg); }
+}
+
+/* Mobile */
+
+@media(max-width: 480px) {
+    .cake-area { margin-top: 55px; }
+    .signature { bottom: 17px; left: 12px; }
+    .subtitle { letter-spacing: 2px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+    <div class="glow"></div>
+
+    <div class="big-heart">💗</div>
+
+    <h1>Happy Birthday,<br>Jojooo♥️♥️♥️🎂</h1>
+
+    <p class="subtitle">A DAY AS SPECIAL AS YOU ✨</p>
+
+    <div class="cake-area">
+        <div class="candle">
+            <div class="flame"></div>
+        </div>
+        <div class="cake"></div>
+        <div class="plate"></div>
+    </div>
+</div>
+
+<div class="signature">
+    𝑨 𝑺𝒎𝒂𝒍𝒍 𝑺𝒖𝒓𝒑𝒓𝒊𝒔𝒆 𝒃𝒚 𝑺𝒉𝒂𝒅𝒚 ✨💗💗
+</div>
+
+<script>
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["💗", "💕", "♥", "✨", "💖"][
+        Math.floor(Math.random() * 5)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 350);
+
+// Sparkles
+function createSparkle() {
+    const sparkle = document.createElement("div");
+    sparkle.className = "sparkle";
+    sparkle.innerHTML = "✦";
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.top = Math.random() * 100 + "vh";
+    sparkle.style.fontSize = (10 + Math.random() * 15) + "px";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 2500);
+}
+
+setInterval(createSparkle, 500);
+
+// Click interaction: heart explosion
+document.addEventListener("click", function(e) {
+    for (let i = 0; i < 9; i++) {
+        const heart = document.createElement("div");
+        heart.innerHTML = "💗";
+        heart.style.position = "fixed";
+        heart.style.left = e.clientX + "px";
+        heart.style.top = e.clientY + "px";
+        heart.style.pointerEvents = "none";
+        heart.style.fontSize = "22px";
+        heart.style.zIndex = "10";
+
+        document.body.appendChild(heart);
+
+        const angle = Math.PI * 2 * i / 9;
+        const distance = 70 + Math.random() * 35;
+
+        heart.animate([
+            { transform: "translate(0,0) scale(0)", opacity: 1 },
+            {
+                transform: `translate(${Math.cos(angle)*distance}px,
+                ${Math.sin(angle)*distance}px) scale(1.5)`,
+                opacity: 0
+            }
+        ], {
+            duration: 900,
+            easing: "ease-out"
+        });
+
+        setTimeout(() => heart.remove(), 950);
+    }
+});
+
+</script>
+
+</body>
+</html>
